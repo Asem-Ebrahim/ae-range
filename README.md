@@ -1,23 +1,23 @@
 # AE Range
 
-A cyber defence lab in the browser. Build a company network, let a simulated attack loose on it, and defend it. Every decision is measured by the damage it prevented.
+A cyber defence lab that runs in the browser. You build a company network, let a simulated attack loose on it and try to stop it. Every decision gets measured by how much damage it prevented.
 
 ![An infected web shop under a glass cover, and the way the attacker took to the database](docs/defend.png)
 
-The page speaks English and Arabic. Everything in it is simulated: there is no malware, no scanning and no real system involved, so it is safe to use in any classroom.
+It works in English and Arabic. Everything is simulated, so there's no malware, no scanning and no real system involved. You can use it in a classroom without worrying.
 
 ## What students do
 
-1. **Watch.** Alerts come in, some from the attack and some from everyday work. They look alike until somebody investigates.
-2. **Decide.** Isolate a device, disable an account, block an address, save evidence, rebuild, restore. There are 21 orders, a team of three to carry them out, and every order takes time.
+1. **Watch.** Alerts come in, some from the attack and some from everyday work. They look the same until you investigate.
+2. **Decide.** Isolate a device, disable an account, block an address, save evidence, rebuild, restore. You have 21 orders and a team of three, and every order takes time.
 3. **Report.** How did the attacker get in, where, and did data leave?
-4. **Learn.** The report shows what really happened, what each decision was worth, and what to work on next.
+4. **Learn.** The report shows what really happened, what each of your decisions was worth and what to work on next.
 
-Seven exercises are ready, from a fake invoice at a school to a manipulated update in a factory. Mistakes have the consequences they have in real life. Change a password while the computer is still infected, and the attacker has the new one too. Clean up quickly, and the backdoor stays.
+There are seven exercises ready to go, from a fake invoice at a school to a tampered update in a factory. Mistakes cost you what they'd cost in real life. Change a password while the computer is still infected and the attacker gets the new one too. Rush the cleanup and the backdoor stays.
 
 ## How decisions are measured
 
-The attack is a simulation that always gives the same result for the same orders. That makes honest comparisons possible:
+Give the same orders and the attack always ends the same way. That's what makes a fair comparison possible:
 
 - **Damage prevented** is the difference between the attack without any defence and the attack with yours. The cost of your own outages counts against you.
 - **The worth of one decision** comes from playing the whole attack again without it.
@@ -30,19 +30,19 @@ The attack is a simulation that always gives the same result for the same orders
 | Response time | 20 |
 | Cleanup and report | 15 |
 
-Doing nothing scores 0. Pulling every plug in the first minute stays below 35, because a company that stands still is damaged too. Both are checked by the tests.
+Do nothing and you get 0. Pull every plug in the first minute and you stay below 35, because a company that can't work is losing too. I have tests for both.
 
 ## Build your own
 
-Generate a network for a shop, a school, a clinic, a factory or a bank, then change its zones, devices, people and connections. Put an attack together from 14 steps, each with its number in [MITRE ATT&CK](https://attack.mitre.org/). While you work, the page tells you whether the attack would succeed and where it would get stuck.
+Generate a network for a shop, a school, a clinic, a factory or a bank, then change whatever you want: zones, devices, people, connections. Build the attack out of 14 steps, each with its number in [MITRE ATT&CK](https://attack.mitre.org/). While you work, the page tells you whether the attack would succeed and where it would get stuck.
 
-A lab is saved as a file or shared as a link. The link contains the whole lab, so no server is needed.
+You can save a lab as a file or share it as a link. The whole lab is inside the link, so it doesn't need a server.
 
 ![Building a lab](docs/build.png)
 
 ## With a class
 
-Everybody defends the same company at the same time. The teacher sees each student live and saves the results as a table.
+Everybody defends the same company at the same time. The teacher watches each student live and can save the results as a table.
 
 ```
 npm install
@@ -52,7 +52,7 @@ npm start -- --lan
 
 You need [Node.js](https://nodejs.org) 24 or newer. The server prints one address for the teacher and one for the students, who join with a code. Without `--lan` only your own computer can connect.
 
-The server does not believe any score that a browser sends. It keeps the orders of each student and calculates the score itself. It has no database: when you stop it, the class is gone. The connection is not encrypted, so use it in a network you trust.
+The server doesn't trust any score a browser sends. It keeps each student's orders and works out the score itself, so editing the page won't help anyone. There's no database, so when you stop it the class is gone. The connection isn't encrypted either, so use it on a network you trust.
 
 ## How it is built
 
@@ -62,7 +62,7 @@ The server does not believe any score that a browser sends. It keeps the orders 
 | `web` | The page. Preact for the panels, Three.js and GLSL for the table |
 | `server` | The classroom server. Only what Node.js brings along |
 
-The same engine runs in the browser and on the server. [DECISIONS.md](DECISIONS.md) explains the rest.
+The same engine runs in the browser and on the server. [DECISIONS.md](DECISIONS.md) has the rest.
 
 ```
 npm test
@@ -71,7 +71,7 @@ npm run check
 
 ## What it is not
 
-The numbers are chosen so that priorities come out right, and they are not a forecast for a real company. The attacker follows a plan and reacts to what you do, but does not invent new tricks. The lab teaches how to decide under pressure. It does not teach how to use a certain security product.
+I picked the numbers so the priorities come out right. They're not a forecast for a real company. The attacker follows a plan and reacts to you, but won't invent new tricks. You'll practise deciding under pressure here, and you won't learn any particular security product.
 
 ## License
 
